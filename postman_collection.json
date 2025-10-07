@@ -1,0 +1,266 @@
+{
+  "info": {
+    "name": "Universidad API",
+    "description": "Colección completa para probar la API del sistema universitario",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Áreas",
+      "item": [
+        {
+          "name": "Crear Área - Ingeniería",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Ingeniería de Sistemas\",\n    \"descripcion\": \"Área de tecnología e informática\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/areas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "areas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Área - Ciencias",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Ciencias Básicas\",\n    \"descripcion\": \"Matemáticas, física y química\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/areas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "areas"]
+            }
+          }
+        },
+        {
+          "name": "Listar Áreas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/areas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "areas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Área por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/areas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "areas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profesores",
+      "item": [
+        {
+          "name": "Crear Profesor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Juan Carlos\",\n    \"apellido\": \"Pérez\",\n    \"email\": \"juan.perez@universidad.edu\",\n    \"telefono\": \"3001234567\",\n    \"areaId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores"]
+            }
+          }
+        },
+        {
+          "name": "Listar Profesores",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores"]
+            }
+          }
+        },
+        {
+          "name": "Profesores por Área",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores/area/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores", "area", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carreras",
+      "item": [
+        {
+          "name": "Crear Carrera",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Ingeniería de Software\",\n    \"descripcion\": \"Carrera enfocada en desarrollo de software\",\n    \"duracionSemestres\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/carreras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "carreras"]
+            }
+          }
+        },
+        {
+          "name": "Listar Carreras",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/carreras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "carreras"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "Crear Curso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Programación I\",\n    \"codigo\": \"PROG001\",\n    \"descripcion\": \"Fundamentos de programación\",\n    \"creditos\": 4,\n    \"semestre\": 1,\n    \"profesorId\": 1,\n    \"carreraId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos"]
+            }
+          }
+        },
+        {
+          "name": "Listar Cursos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos"]
+            }
+          }
+        },
+        {
+          "name": "Cursos por Carrera",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cursos/carrera/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cursos", "carrera", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estudiantes",
+      "item": [
+        {
+          "name": "Crear Estudiante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Ana María\",\n    \"apellido\": \"López\",\n    \"email\": \"ana.lopez@estudiante.edu\",\n    \"telefono\": \"3201234567\",\n    \"numeroEstudiante\": \"2024001\",\n    \"fechaIngreso\": \"2024-01-15\",\n    \"carreraId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes"]
+            }
+          }
+        },
+        {
+          "name": "Listar Estudiantes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes"]
+            }
+          }
+        },
+        {
+          "name": "Estudiantes por Carrera",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes/carrera/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes", "carrera", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
